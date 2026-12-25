@@ -10,7 +10,7 @@ export default class CUSTOS_ITEM_SHEET extends HandlebarsApplicationMixin(ItemSh
   /** @override */
   static DEFAULT_OPTIONS = {
     classes: ["custos", "item", "themed", "theme-light"],
-    position: { width: 420, height: 530 },
+    position: { width: 480, height: 560 },
     window: { resizable: true },
     form: { submitOnChange: true, closeOnSubmit: false },
     actions: {

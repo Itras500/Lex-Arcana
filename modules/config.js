@@ -76,6 +76,30 @@ export const OFFICE_PERITIAE = {
   legatorius: "societate"
 };
 
+/** Peritia modifiers of the home provinces: De Bello, De Corpore, De Magia, De Natura, De Scientia, De Societate. */
+export const PROVINCES = Object.fromEntries([
+  ["Roma Urbe", 1, 2, 3, 0, 6, 6],
+  ["Italia", 1, 3, 3, 3, 4, 4],
+  ["Illyricum", 5, 4, 1, 3, 2, 3],
+  ["Macedonia", 2, 3, 4, 3, 3, 3],
+  ["Achaia", 1, 3, 3, 1, 5, 5],
+  ["Gallia", 3, 3, 2, 3, 4, 3],
+  ["Hiberia", 3, 3, 2, 3, 3, 4],
+  ["Britannia", 3, 3, 5, 4, 2, 1],
+  ["Germania", 6, 3, 3, 4, 1, 1],
+  ["Raetia", 5, 3, 3, 5, 1, 1],
+  ["Thracia", 4, 4, 3, 4, 1, 2],
+  ["Dacia", 5, 4, 3, 3, 2, 1],
+  ["Asia", 1, 3, 3, 2, 5, 4],
+  ["Armenia", 3, 4, 1, 5, 3, 2],
+  ["Mesopotamia", 3, 3, 5, 2, 3, 2],
+  ["Aegyptus", 2, 2, 5, 1, 5, 3],
+  ["Syria", 3, 2, 3, 1, 4, 5],
+  ["Arabia", 2, 2, 4, 2, 3, 5],
+  ["Numidia", 4, 3, 1, 5, 2, 3],
+  ["Mauretania", 3, 3, 3, 6, 1, 2]
+].map(([name, ...modifiers]) => [name, Object.fromEntries(Object.keys(PERITIAE).map((k, i) => [k, modifiers[i]]))]));
+
 /** Fixed values which can be used instead of rolling 2d6 six times. */
 export const STANDARD_VALUES = [11, 9, 7, 7, 5, 3];
 

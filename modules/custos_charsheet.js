@@ -2,7 +2,7 @@ import RegularRollDialog from "./rolldialog.js";
 import CustosBaseActorSheet from "./custos_actorsheet.js";
 import { CombatSingleRoll } from "./combat.js";
 import { confirmDialog } from "./confirm.js";
-import { AGES, OFFICES, OFFICE_PERITIAE, PERITIAE, RANKS, STANDARD_VALUES } from "./config.js";
+import { AGES, OFFICES, OFFICE_PERITIAE, PERITIAE, PROVINCES, RANKS, STANDARD_VALUES } from "./config.js";
 
 export default class CUSTOS_CHAR_SHEET extends CustosBaseActorSheet {
   /** @override */
@@ -51,8 +51,18 @@ export default class CUSTOS_CHAR_SHEET extends CustosBaseActorSheet {
     context.ageCustos = AGES;
     context.officeCustos = OFFICES;
     context.rankCustos = RANKS;
+    context.provinces = this.#getProvinceChoices();
     context.creatioWarnings = this.#getCreatioWarnings();
     return context;
+  }
+
+  /** @override */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    this.element.querySelector(".province-select")?.addEventListener("change", (event) => {
+      event.stopPropagation(); // Not a field of the actor, so the form must not be submitted
+      this.#onSelectProvince(event.currentTarget.value);
+    });
   }
 
   /** @override */
@@ -99,6 +109,27 @@ export default class CUSTOS_CHAR_SHEET extends CustosBaseActorSheet {
   /* -------------------------------------------- */
   /*  Creatio                                     */
   /* -------------------------------------------- */
+
+  /** All provinces which can be selected: the ones of the rules and custom ones from the Items directory. */
+  #getProvinceChoices() {
+    const names = new Set(Object.keys(PROVINCES));
+    for (const item of game.items) if ((item.type === "provintia") && item.visible) names.add(item.name);
+    const current = this.actor.items.find((i) => i.type === "provintia")?.name;
+    if (current) names.add(current);
+    return Object.fromEntries([...names].map((name) => [name, name]));
+  }
+
+  /** Create, replace or delete the provintia of the Custos. An item from the directory wins over the rules. */
+  async #onSelectProvince(name) {
+    if (!this.isEditable || this.actor.system.creatio.locked) return;
+    const current = this.actor.items.find((i) => i.type === "provintia");
+    if (!name) return current?.delete();
+    if (name === current?.name) return;
+    const item = game.items.find((i) => (i.type === "provintia") && i.visible && (i.name === name));
+    const system = item ? item.system.toObject() : { ...PROVINCES[name], languages: "", description: "" };
+    if (current) await current.update({ name, system });
+    else await this.actor.createEmbeddedDocuments("Item", [{ name, type: "provintia", system }]);
+  }
 
   static async #onWriteDown() {
     if (!this.isEditable) return;

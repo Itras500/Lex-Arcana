@@ -183,5 +183,6 @@
     "CUSTOS.creatio.minimum": "Almeno una peritia deve essere 15 o più.",
     "CUSTOS.creatio.multiplierTotal": "Curriculum: {total} punti moltiplicatore su 24 sono distribuiti.",
     "CUSTOS.creatio.multiplierRange": "Curriculum: ogni moltiplicatore deve essere compreso tra x2 e x10.",
-    "CUSTOS.creatio.multiplierOffice": "Curriculum: nessun moltiplicatore può essere superiore a quello di {name}."
+    "CUSTOS.creatio.multiplierOffice": "Curriculum: nessun moltiplicatore può essere superiore a quello di {name}.",
+    "CUSTOS.creatio.selectProvince": "Scegli…"
 }

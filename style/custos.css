@@ -1308,3 +1308,105 @@
     appearance: none;
     margin: 0;
 }
+
+/* ---------------------------------------- */
+/*  Reset of the ApplicationV2 typography   */
+/*  :where() keeps the specificity low, so  */
+/*  that all other rules still apply        */
+/* ---------------------------------------- */
+
+:where(.custos.sheet, .custos-roll-dialog) :where(.window-content) {
+    font-size: 14px;
+    line-height: normal;
+}
+
+:where(.custos.sheet, .custos-roll-dialog) :where(h1, h2, h3) {
+    margin: 0 0 4px;
+    padding: 0;
+    line-height: normal;
+}
+
+:where(.custos.sheet, .custos-roll-dialog) :where(h1) { font-size: 28px; }
+:where(.custos.sheet, .custos-roll-dialog) :where(h2) { font-size: 21px; }
+:where(.custos.sheet, .custos-roll-dialog) :where(h3) { font-size: 16px; }
+
+:where(.custos.sheet, .custos-roll-dialog) :where(table) {
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 2px;
+}
+
+:where(.custos.sheet, .custos-roll-dialog) :where(td, th) {
+    padding: 1px;
+}
+
+:where(.custos.sheet, .custos-roll-dialog) :where(hr) {
+    margin: 6px 0;
+}
+
+:where(.custos.sheet, .custos-roll-dialog) :where(input, select) {
+    height: 26px;
+    padding: 0 4px;
+    font-size: 14px;
+    line-height: normal;
+}
+
+:where(.custos.sheet) :where(.char-name, .char-name-npc, .weapon-title, .provintia-title) :where(input) {
+    height: 30px;
+    font-size: 18px;
+}
+
+.custos.sheet .image-cell,
+.custos.sheet .image-cell-npc {
+    width: 205px;
+    min-width: 205px;
+}
+
+.custos.sheet .char-pic,
+.custos.sheet .char-pic-nopietas {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    background-size: contain;
+    background-position: center;
+}
+
+.custos.sheet .char-pic img,
+.custos.sheet .char-pic-nopietas img {
+    max-width: none;
+    object-fit: cover;
+}
+
+.custos.sheet .char-info1 td:nth-child(even) {
+    width: auto;
+}
+
+.custos.sheet .char-info1 td:nth-child(2) input { width: 40px; }
+.custos.sheet .char-info1 td:nth-child(4) input { width: 50px; }
+.custos.sheet .char-info1 td:nth-child(6) input { width: 100px; }
+
+.creatio-provintia select {
+    width: 150px;
+    height: 30px;
+}
+
+/* The labels already contain spaces, and the scroll bar needs some room as well */
+.custos.sheet .char-info1 h3,
+.custos.sheet .char-info1 input {
+    font-size: 14px;
+}
+
+.custos.sheet .char-info3 select {
+    width: 100%;
+    padding: 0 2px;
+}
+
+/* Keep item portraits round */
+.custos.sheet .weapon img,
+.custos.sheet .ritual img {
+    width: 120px;
+    height: 120px;
+    max-width: none;
+    object-fit: cover;
+}
