@@ -3,24 +3,24 @@
         <tr>
             <td class="image-cell">
                 {{#if (lt actor.system.resources.pietas.value actor.system.resources.pietas.max)}}
-                    <div class="char-pic"><img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{name}}" alt='Imagen del Personaje'/></div>
+                    <div class="char-pic"><img class="profile-img" src="{{actor.img}}" {{#if editable}}data-action="editImage"{{/if}} data-edit="img" alt='Imagen del Personaje'/></div>
                 {{else}}
-                    <div class="char-pic-nopietas"><img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{name}}" alt='Imagen del Personaje'/></div>
+                    <div class="char-pic-nopietas"><img class="profile-img" src="{{actor.img}}" {{#if editable}}data-action="editImage"{{/if}} data-edit="img" alt='Imagen del Personaje'/></div>
                 {{/if}}
             </td>
             <td>
                 <div class="char-name">
-                    <h2><input name="name" type="text" value="{{actor.name}}" placeholder='Nombre' onClick="this.select();"/></h2>
+                    <h2><input name="name" type="text" value="{{actor.name}}" placeholder='Nombre'/></h2>
                 </div>
                 <div class="char-info1">
                     <table>
                         <tr>
                             <td><h3><label>{{localize "CUSTOS.ui.age"}}&nbsp;&nbsp;</label></h3></td>
-                            <td><h3><input name="system.age" type="number" value="{{actor.system.age}}" data-dtype="number"/></h3></td>
+                            <td><h3><input name="system.age" type="number" value="{{actor.system.age}}"/></h3></td>
                             <td><h3><label>&nbsp;&nbsp;{{localize "CUSTOS.ui.sex"}}&nbsp;&nbsp;</label></h3></td>    
-                            <td><h3><input name="system.sex" type="text" value="{{actor.system.sex}}" data-dtype="text"/></h3></td>
+                            <td><h3><input name="system.sex" type="text" value="{{actor.system.sex}}"/></h3></td>
                             <td><h3><label>&nbsp;&nbsp;{{localize "CUSTOS.ui.province"}}&nbsp;&nbsp;</label></h3></td>    
-                            <td><h3><input name="system.province" type="text" value="{{actor.system.province}}" data-dtype="String"/></h3></td>
+                            <td><h3><input name="system.province" type="text" value="{{actor.system.province}}"/></h3></td>
                         </tr>
                     </table>
                 </div>
@@ -28,7 +28,7 @@
                     <table>
                         <tr>
                             <td><h3><label>{{localize "CUSTOS.ui.languages"}}</label></h3></td>
-                            <td><h3><input name="system.languages" type="text" value="{{actor.system.languages}}" data-dtype="String"/></h3></td>
+                            <td><h3><input name="system.languages" type="text" value="{{actor.system.languages}}"/></h3></td>
                         </tr>
                     </table>
                 </div>
@@ -37,13 +37,13 @@
                         <tr>
                             <td><h3><label>{{localize "CUSTOS.ui.office"}}</label></h3></td>
                             <td><h3>
-                                <select name="system.office" data-dtype="String">
+                                <select name="system.office">
                                     {{selectOptions officeCustos selected=actor.system.office localize=true}}
                                 </select>
                             </h3></td>
                             <td><h3><label>{{localize "CUSTOS.ui.rank"}}</label></h3></td>
                             <td><h3>
-                                <select name="system.rank" data-dtype="String" disabled style="appearance: none;">
+                                <select name="system.rank" disabled style="appearance: none;">
                                     {{selectOptions rankCustos selected=actor.system.rank}}
                                 </select>
                             </h3></td>
@@ -60,9 +60,9 @@
             <td>
                 <div class="tooltip">
                     {{#if actor.system.status.treated}}
-                        <h2><a class="toggle-status" data-status="treated" data-current="true"><i class="fa-solid fa-heart" style="color: var(--crimson);"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="treated" data-current="true"><i class="fa-solid fa-heart" style="color: var(--crimson);"></i></a></h2>
                     {{else}}
-                        <h2><a class="toggle-status" data-status="treated" data-current="false"><i class="fa-regular fa-heart" style="color: grey;"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="treated" data-current="false"><i class="fa-regular fa-heart" style="color: grey;"></i></a></h2>
                     {{/if}}
                     <span class="tooltiptext">
                         <label>{{localize "CUSTOS.status.treated"}}</label>
@@ -72,9 +72,9 @@
             <td>
                 <div class="tooltip">
                     {{#if actor.system.status.fatigued}}
-                        <h2><a class="toggle-status" data-status="fatigued" data-current="true"><i class="fa-solid fa-face-tired" style="color: var(--crimson);"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="fatigued" data-current="true"><i class="fa-solid fa-face-tired" style="color: var(--crimson);"></i></a></h2>
                     {{else}}
-                        <h2><a class="toggle-status" data-status="fatigued" data-current="false"><i class="fa-regular fa-face-tired" style="color: grey;"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="fatigued" data-current="false"><i class="fa-regular fa-face-tired" style="color: grey;"></i></a></h2>
                     {{/if}}   
                     <span class="tooltiptext">
                         <label>{{localize "CUSTOS.status.fatigued"}}</label>
@@ -84,9 +84,9 @@
             <td>
                 <div class="tooltip">
                     {{#if actor.system.status.cursed}}
-                        <h2><a class="toggle-status" data-status="cursed" data-current="true"><i class="fa-solid fa-face-swear" style="color: var(--crimson);"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="cursed" data-current="true"><i class="fa-solid fa-face-swear" style="color: var(--crimson);"></i></a></h2>
                     {{else}}
-                        <h2><a class="toggle-status" data-status="cursed" data-current="false"><i class="fa-regular fa-face-swear" style="color: grey;"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="cursed" data-current="false"><i class="fa-regular fa-face-swear" style="color: grey;"></i></a></h2>
                     {{/if}} 
                     <span class="tooltiptext">
                         <label>{{localize "CUSTOS.status.cursed"}}</label>
@@ -96,9 +96,9 @@
             <td>
                 <div class="tooltip">
                     {{#if actor.system.status.blinded}}
-                        <h2><a class="toggle-status" data-status="blinded" data-current="true"><i class="fa-solid fa-eye-slash" style="color: var(--crimson);"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="blinded" data-current="true"><i class="fa-solid fa-eye-slash" style="color: var(--crimson);"></i></a></h2>
                     {{else}}
-                        <h2><a class="toggle-status" data-status="blinded" data-current="false"><i class="fa-regular fa-eye-slash" style="color: grey;"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="blinded" data-current="false"><i class="fa-regular fa-eye-slash" style="color: grey;"></i></a></h2>
                     {{/if}}
                     <span class="tooltiptext">
                         <label>{{localize "CUSTOS.status.blinded"}}</label>
@@ -108,9 +108,9 @@
             <td>
                 <div class="tooltip">
                     {{#if actor.system.status.weakened}}
-                        <h2><a class="toggle-status" data-status="weakened" data-current="true"><i class="fa-solid fa-face-spiral-eyes" style="color: var(--crimson);"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="weakened" data-current="true"><i class="fa-solid fa-face-spiral-eyes" style="color: var(--crimson);"></i></a></h2>
                     {{else}}
-                        <h2><a class="toggle-status" data-status="weakened" data-current="false"><i class="fa-regular fa-face-spiral-eyes" style="color: grey;"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="weakened" data-current="false"><i class="fa-regular fa-face-spiral-eyes" style="color: grey;"></i></a></h2>
                     {{/if}}
                     <span class="tooltiptext">
                         <label>{{localize "CUSTOS.status.weakened"}}</label>
@@ -120,9 +120,9 @@
             <td>
                 <div class="tooltip">
                     {{#if actor.system.status.sick}}
-                        <h2><a class="toggle-status" data-status="sick" data-current="true"><i class="fa-solid fa-face-vomit" style="color: var(--crimson);"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="sick" data-current="true"><i class="fa-solid fa-face-vomit" style="color: var(--crimson);"></i></a></h2>
                     {{else}}
-                        <h2><a class="toggle-status" data-status="sick" data-current="false"><i class="fa-regular fa-face-vomit" style="color: grey;"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="sick" data-current="false"><i class="fa-regular fa-face-vomit" style="color: grey;"></i></a></h2>
                     {{/if}}
                     <span class="tooltiptext">
                         <label>{{localize "CUSTOS.status.sick"}}</label>
@@ -132,9 +132,9 @@
             <td>
                 <div class="tooltip">
                     {{#if actor.system.status.poisoned}}
-                        <h2><a class="toggle-status" data-status="poisoned" data-current="true"><i class="fa-solid fa-flask-round-poison" style="color: var(--crimson);"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="poisoned" data-current="true"><i class="fa-solid fa-flask-round-poison" style="color: var(--crimson);"></i></a></h2>
                     {{else}}
-                        <h2><a class="toggle-status" data-status="poisoned" data-current="false"><i class="fa-regular fa-flask-round-poison" style="color: grey;"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="poisoned" data-current="false"><i class="fa-regular fa-flask-round-poison" style="color: grey;"></i></a></h2>
                     {{/if}}
                     <span class="tooltiptext">
                         <label>{{localize "CUSTOS.status.poisoned"}}</label>
@@ -144,9 +144,9 @@
             <td>
                 <div class="tooltip">
                     {{#if actor.system.status.unconcious}}
-                        <h2><a class="toggle-status" data-status="unconcious" data-current="true"><i class="fa-solid fa-face-sleeping" style="color: var(--crimson);"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="unconcious" data-current="true"><i class="fa-solid fa-face-sleeping" style="color: var(--crimson);"></i></a></h2>
                     {{else}}
-                        <h2><a class="toggle-status" data-status="unconcious" data-current="false"><i class="fa-regular fa-face-sleeping" style="color: grey;"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="unconcious" data-current="false"><i class="fa-regular fa-face-sleeping" style="color: grey;"></i></a></h2>
                     {{/if}}
                     <span class="tooltiptext">
                         <label>{{localize "CUSTOS.status.unconcious"}}</label>
@@ -156,9 +156,9 @@
             <td>
                 <div class="tooltip">
                     {{#if actor.system.status.dying}}
-                        <h2><a class="toggle-status" data-status="dying" data-current="true"><i class="fa-solid fa-skull" style="color: var(--crimson);"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="dying" data-current="true"><i class="fa-solid fa-skull" style="color: var(--crimson);"></i></a></h2>
                     {{else}}
-                        <h2><a class="toggle-status" data-status="dying" data-current="false"><i class="fa-regular fa-skull" style="color: grey;"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="dying" data-current="false"><i class="fa-regular fa-skull" style="color: grey;"></i></a></h2>
                     {{/if}}
                     <span class="tooltiptext">
                         <label>{{localize "CUSTOS.status.dying"}}</label>
@@ -169,9 +169,9 @@
             <td>
                 <div class="tooltip">
                     {{#if actor.system.status.surprised}}
-                        <h2><a class="toggle-status" data-status="surprised" data-current="true"><i class="fa-solid fa-face-flushed" style="color: var(--crimson);"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="surprised" data-current="true"><i class="fa-solid fa-face-flushed" style="color: var(--crimson);"></i></a></h2>
                     {{else}}
-                        <h2><a class="toggle-status" data-status="surprised" data-current="false"><i class="fa-regular fa-face-flushed" style="color: grey;"></i></a></h2>
+                        <h2><a class="toggle-status" data-action="toggleStatus" data-status="surprised" data-current="false"><i class="fa-regular fa-face-flushed" style="color: grey;"></i></a></h2>
                     {{/if}}
                     <span class="tooltiptext">
                         <label>{{localize "CUSTOS.status.surprised"}}</label>
@@ -190,7 +190,7 @@
             <td>
                 <h3>
                     {{#times actor.system.resources.life.max}}
-                        <a class="resource-change" data-resource="life" data-number={{.}}>
+                        <a class="resource-change" data-action="resourceChange" data-resource="life" data-number={{.}}>
                             {{#if (gte . ../actor.system.resources.life.value)}}
                                 {{#if (gte . ../actor.system.converted_encumbrance)}}
                                     <i style="color: var(--crimson); border-style: dotted; border-color: var(--crimson);" class="fa-regular fa-square"></i>
@@ -216,7 +216,7 @@
             <td>
                 <h3>
                     {{#times actor.system.resources.pietas.max}}
-                        <a class="resource-change" data-resource="pietas" data-number={{.}}>
+                        <a class="resource-change" data-action="resourceChange" data-resource="pietas" data-number={{.}}>
                             {{#if (gte . ../actor.system.resources.pietas.value)}}
                                 <i class="fa-regular fa-square"></i>
                             {{else}}
@@ -248,8 +248,8 @@
             <tr>
                 {{#each actor.system.virtutes as |virtuteValue virtuteKey|}}
                     <td><h3><label>{{virtuteValue.label}}&nbsp;&nbsp;</label></h3></td>
-                    <td><a class="regular-roll" data-name="{{virtuteValue.label}}" data-pvalue="{{virtuteValue.value}}" data-svalue="0"><i class="fa-solid fa-dice" style="color: var(--dark-gold);"></i></a></td>
-                    <td><h3><input name="system.virtutes.{{virtuteKey}}.value" type="number" value="{{virtuteValue.value}}" data-dtype="number"/></h3></td>
+                    <td><a class="regular-roll" data-action="regularRoll" data-name="{{virtuteValue.label}}" data-pvalue="{{virtuteValue.value}}" data-svalue="0"><i class="fa-solid fa-dice" style="color: var(--dark-gold);"></i></a></td>
+                    <td><h3><input name="system.virtutes.{{virtuteKey}}.value" type="number" value="{{virtuteValue.value}}"/></h3></td>
                     {{#if (eq virtuteValue.label "Ratio")}}
                         </tr><tr>
                     {{/if}}
@@ -269,181 +269,181 @@
     <div class="peritiae">
         <table>
             <tr>
-                <td><a class="add-specialty" data-peritiaid="bello"><i class="fa-solid fa-plus"></i></a></td>
+                <td><a class="add-specialty" data-action="addSpecialty" data-peritiaid="bello"><i class="fa-solid fa-plus"></i></a></td>
                 <td><h3><label>&nbsp;De Bello&nbsp;&nbsp;</label></h3>
-                <td><a class="regular-roll" data-name="De Bello" data-pvalue="{{actor.system.peritiae.bello.value}}" data-svalue="0"><i class="fa-solid fa-dice" style="color: var(--dark-gold);"></i></a></td>
-                <td><h3><input name="system.peritiae.bello.value" type="number" value="{{actor.system.peritiae.bello.value}}" data-dtype="number"/></h3>
+                <td><a class="regular-roll" data-action="regularRoll" data-name="De Bello" data-pvalue="{{actor.system.peritiae.bello.value}}" data-svalue="0"><i class="fa-solid fa-dice" style="color: var(--dark-gold);"></i></a></td>
+                <td><h3><input name="system.peritiae.bello.value" type="number" value="{{actor.system.peritiae.bello.value}}"/></h3>
 
-                <td><a class="add-specialty" data-peritiaid="corpore"><i class="fa-solid fa-plus"></i></a></td>
+                <td><a class="add-specialty" data-action="addSpecialty" data-peritiaid="corpore"><i class="fa-solid fa-plus"></i></a></td>
                 <td><h3><label>&nbsp;De Corpore&nbsp;&nbsp;</label></h3>
-                <td><a class="regular-roll" data-name="De Corpore" data-pvalue="{{actor.system.peritiae.corpore.value}}" data-svalue="0"><i class="fa-solid fa-dice" style="color: var(--dark-gold);"></i></a></td>
-                <td><h3><input name="system.peritiae.corpore.value" type="number" value="{{actor.system.peritiae.corpore.value}}" data-dtype="number"/></h3>
+                <td><a class="regular-roll" data-action="regularRoll" data-name="De Corpore" data-pvalue="{{actor.system.peritiae.corpore.value}}" data-svalue="0"><i class="fa-solid fa-dice" style="color: var(--dark-gold);"></i></a></td>
+                <td><h3><input name="system.peritiae.corpore.value" type="number" value="{{actor.system.peritiae.corpore.value}}"/></h3>
                         
-                <td><a class="add-specialty" data-peritiaid="magia"><i class="fa-solid fa-plus"></i></a></td>
+                <td><a class="add-specialty" data-action="addSpecialty" data-peritiaid="magia"><i class="fa-solid fa-plus"></i></a></td>
                 <td><h3><label>&nbsp;De Magia&nbsp;&nbsp;</label></h3>
-                <td><a class="regular-roll" data-name="De Magia" data-pvalue="{{actor.system.peritiae.magia.value}}" data-svalue="0"><i class="fa-solid fa-dice" style="color: var(--dark-gold);"></i></a></td>
-                <td><h3><input name="system.peritiae.magia.value" type="number" value="{{actor.system.peritiae.magia.value}}" data-dtype="number"/></h3>
+                <td><a class="regular-roll" data-action="regularRoll" data-name="De Magia" data-pvalue="{{actor.system.peritiae.magia.value}}" data-svalue="0"><i class="fa-solid fa-dice" style="color: var(--dark-gold);"></i></a></td>
+                <td><h3><input name="system.peritiae.magia.value" type="number" value="{{actor.system.peritiae.magia.value}}"/></h3>
             </tr>
             <tr>
                 <td>
                     {{#each actor.system.peritiae.bello.specialties as |specialityValue specialityKey|}}
-                        <a class="delete-specialty" data-peritiaid="bello" data-specialityid="{{specialityValue.name}}"><i class="fa-regular fa-trash-can"></i></a>
+                        <a class="delete-specialty" data-action="deleteSpecialty" data-peritiaid="bello" data-specialityid="{{specialityKey}}"><i class="fa-regular fa-trash-can"></i></a>
                         <br><br>
                     {{/each}}
                 </td> 
                 <td class="speciality-name">
                     {{#each actor.system.peritiae.bello.specialties as |specialityValue specialityKey|}}
-                    <input name="system.peritiae.bello.specialties.{{specialityKey}}.name" value="{{specialityValue.name}}" data-dtype="text" type="text"/>
+                    <input name="system.peritiae.bello.specialties.{{specialityKey}}.name" value="{{specialityValue.name}}" type="text"/>
                     <br><br>
                     {{/each}}
                 </td>
                 <td>
                     {{#each actor.system.peritiae.bello.specialties as |specialityValue specialityKey|}}
-                    <a class="regular-roll" data-name="{{specialityValue.name}} (De Bello)" data-pvalue="{{../actor.system.peritiae.bello.value}}" data-svalue="{{specialityValue.modifier}}"><i class="fa-solid fa-dice"></i></a>
+                    <a class="regular-roll" data-action="regularRoll" data-name="{{specialityValue.name}} (De Bello)" data-pvalue="{{../actor.system.peritiae.bello.value}}" data-svalue="{{specialityValue.modifier}}"><i class="fa-solid fa-dice"></i></a>
                     <br><br>
                     {{/each}}
                 </td>
                 <td class="speciality-bonus">
                     {{#each actor.system.peritiae.bello.specialties as |specialityValue specialityKey|}}
-                    <input name="system.peritiae.bello.specialties.{{specialityKey}}.modifier" value="{{specialityValue.modifier}}" data-dtype="number" type="number"/>
+                    <input name="system.peritiae.bello.specialties.{{specialityKey}}.modifier" value="{{specialityValue.modifier}}" type="number"/>
                     <br><br>
                     {{/each}}
                 </td>
                 <td>
                     {{#each actor.system.peritiae.corpore.specialties as |specialityValue specialityKey|}}
-                        <a class="delete-specialty" data-peritiaid="corpore" data-specialityid="{{specialityValue.name}}"><i class="fa-regular fa-trash-can"></i></a>
+                        <a class="delete-specialty" data-action="deleteSpecialty" data-peritiaid="corpore" data-specialityid="{{specialityKey}}"><i class="fa-regular fa-trash-can"></i></a>
                         <br><br>
                     {{/each}}
                 </td>
                 <td class="speciality-name">
                     {{#each actor.system.peritiae.corpore.specialties as |specialityValue specialityKey|}}
-                    <input name="system.peritiae.corpore.specialties.{{specialityKey}}.name" value="{{specialityValue.name}}" data-dtype="text" type="text"/>
+                    <input name="system.peritiae.corpore.specialties.{{specialityKey}}.name" value="{{specialityValue.name}}" type="text"/>
                     <br><br>
                     {{/each}}
                 </td>
                 <td>
                     {{#each actor.system.peritiae.corpore.specialties as |specialityValue specialityKey|}}
-                    <a class="regular-roll" data-name="{{specialityValue.name}} (De Corpore)" data-pvalue="{{../actor.system.peritiae.corpore.value}}" data-svalue="{{specialityValue.modifier}}"><i class="fa-solid fa-dice"></i></a>
+                    <a class="regular-roll" data-action="regularRoll" data-name="{{specialityValue.name}} (De Corpore)" data-pvalue="{{../actor.system.peritiae.corpore.value}}" data-svalue="{{specialityValue.modifier}}"><i class="fa-solid fa-dice"></i></a>
                     <br><br>
                     {{/each}}
                 </td>
                 <td class="speciality-bonus">
                     {{#each actor.system.peritiae.corpore.specialties as |specialityValue specialityKey|}}
-                    <input name="system.peritiae.corpore.specialties.{{specialityKey}}.modifier" value="{{specialityValue.modifier}}" data-dtype="number" type="number"/>
+                    <input name="system.peritiae.corpore.specialties.{{specialityKey}}.modifier" value="{{specialityValue.modifier}}" type="number"/>
                     <br><br>
                     {{/each}}
                 </td>
                 <td>
                     {{#each actor.system.peritiae.magia.specialties as |specialityValue specialityKey|}}
-                    <a class="delete-specialty" data-peritiaid="magia" data-specialityid="{{specialityValue.name}}"><i class="fa-regular fa-trash-can"></i></a>
+                    <a class="delete-specialty" data-action="deleteSpecialty" data-peritiaid="magia" data-specialityid="{{specialityKey}}"><i class="fa-regular fa-trash-can"></i></a>
                         <br><br>
                     {{/each}}
                 </td>
                 <td class="speciality-name">
                     {{#each actor.system.peritiae.magia.specialties as |specialityValue specialityKey|}}
-                    <input name="system.peritiae.magia.specialties.{{specialityKey}}.name" value="{{specialityValue.name}}" data-dtype="text" type="text"/>
+                    <input name="system.peritiae.magia.specialties.{{specialityKey}}.name" value="{{specialityValue.name}}" type="text"/>
                     <br><br>
                     {{/each}}
                 </td>
                 <td>
                     {{#each actor.system.peritiae.magia.specialties as |specialityValue specialityKey|}}
-                    <a class="regular-roll" data-name="{{specialityValue.name}} (De Magia)" data-pvalue="{{../actor.system.peritiae.magia.value}}" data-svalue="{{specialityValue.modifier}}"><i class="fa-solid fa-dice"></i></a>
+                    <a class="regular-roll" data-action="regularRoll" data-name="{{specialityValue.name}} (De Magia)" data-pvalue="{{../actor.system.peritiae.magia.value}}" data-svalue="{{specialityValue.modifier}}"><i class="fa-solid fa-dice"></i></a>
                     <br><br>
                     {{/each}}
                 </td>
                 <td class="speciality-bonus">
                     {{#each actor.system.peritiae.magia.specialties as |specialityValue specialityKey|}}
-                    <input name="system.peritiae.magia.specialties.{{specialityKey}}.modifier" value="{{specialityValue.modifier}}" data-dtype="number" type="number"/>
+                    <input name="system.peritiae.magia.specialties.{{specialityKey}}.modifier" value="{{specialityValue.modifier}}" type="number"/>
                     <br><br>
                     {{/each}}
                 </td>
             </tr> 
             <tr>
-                <td><a class="add-specialty" data-peritiaid="natura"><i class="fa-solid fa-plus"></i></a></td>
+                <td><a class="add-specialty" data-action="addSpecialty" data-peritiaid="natura"><i class="fa-solid fa-plus"></i></a></td>
                 <td><h3><label>&nbsp;De Natura&nbsp;&nbsp;</label></h3>
-                <td><a class="regular-roll" data-name="De Natura" data-pvalue="{{actor.system.peritiae.natura.value}}" data-svalue="0"><i class="fa-solid fa-dice" style="color: var(--dark-gold);"></i></a></td>
-                <td><h3><input name="system.peritiae.natura.value" type="number" value="{{actor.system.peritiae.natura.value}}" data-dtype="number"/></h3>
+                <td><a class="regular-roll" data-action="regularRoll" data-name="De Natura" data-pvalue="{{actor.system.peritiae.natura.value}}" data-svalue="0"><i class="fa-solid fa-dice" style="color: var(--dark-gold);"></i></a></td>
+                <td><h3><input name="system.peritiae.natura.value" type="number" value="{{actor.system.peritiae.natura.value}}"/></h3>
                     
-                <td><a class="add-specialty" data-peritiaid="scientia"><i class="fa-solid fa-plus"></i></a></td>
+                <td><a class="add-specialty" data-action="addSpecialty" data-peritiaid="scientia"><i class="fa-solid fa-plus"></i></a></td>
                 <td><h3><label>&nbsp;De Scientia&nbsp;&nbsp;</label></h3>
-                <td><a class="regular-roll" data-name="De Scientia" data-pvalue="{{actor.system.peritiae.scientia.value}}" data-svalue="0"><i class="fa-solid fa-dice" style="color: var(--dark-gold);"></i></a></td>
-                <td><h3><input name="system.peritiae.scientia.value" type="number" value="{{actor.system.peritiae.scientia.value}}" data-dtype="number"/></h3>
+                <td><a class="regular-roll" data-action="regularRoll" data-name="De Scientia" data-pvalue="{{actor.system.peritiae.scientia.value}}" data-svalue="0"><i class="fa-solid fa-dice" style="color: var(--dark-gold);"></i></a></td>
+                <td><h3><input name="system.peritiae.scientia.value" type="number" value="{{actor.system.peritiae.scientia.value}}"/></h3>
                 
-                <td><a class="add-specialty" data-peritiaid="societate"><i class="fa-solid fa-plus"></i></a></td>
+                <td><a class="add-specialty" data-action="addSpecialty" data-peritiaid="societate"><i class="fa-solid fa-plus"></i></a></td>
                 <td><h3><label>&nbsp;De Societate&nbsp;&nbsp;</label></h3>
-                <td><a class="regular-roll" data-name="De Societate" data-pvalue="{{actor.system.peritiae.societate.value}}" data-svalue="0"><i class="fa-solid fa-dice" style="color: var(--dark-gold);"></i></a></td>
-                <td><h3><input name="system.peritiae.societate.value" type="number" value="{{actor.system.peritiae.societate.value}}" data-dtype="number"/></h3>
+                <td><a class="regular-roll" data-action="regularRoll" data-name="De Societate" data-pvalue="{{actor.system.peritiae.societate.value}}" data-svalue="0"><i class="fa-solid fa-dice" style="color: var(--dark-gold);"></i></a></td>
+                <td><h3><input name="system.peritiae.societate.value" type="number" value="{{actor.system.peritiae.societate.value}}"/></h3>
             </tr>      
             <tr>
                 <td>
                     {{#each actor.system.peritiae.natura.specialties as |specialityValue specialityKey|}}
-                    <a class="delete-specialty" data-peritiaid="natura" data-specialityid="{{specialityValue.name}}"><i class="fa-regular fa-trash-can"></i></a>
+                    <a class="delete-specialty" data-action="deleteSpecialty" data-peritiaid="natura" data-specialityid="{{specialityKey}}"><i class="fa-regular fa-trash-can"></i></a>
                         <br><br>
                     {{/each}}
                 </td> 
                 <td class="speciality-name">
                     {{#each actor.system.peritiae.natura.specialties as |specialityValue specialityKey|}}
-                    <input  name="system.peritiae.natura.specialties.{{specialityKey}}.name" value="{{specialityValue.name}}" data-dtype="text" type="text"/>
+                    <input  name="system.peritiae.natura.specialties.{{specialityKey}}.name" value="{{specialityValue.name}}" type="text"/>
                     <br><br>
                     {{/each}}
                 </td>
                 <td>
                     {{#each actor.system.peritiae.natura.specialties as |specialityValue specialityKey|}}
-                    <a class="regular-roll" data-name="{{specialityValue.name}} (De Natura)" data-pvalue="{{../actor.system.peritiae.natura.value}}" data-svalue="{{specialityValue.modifier}}"><i class="fa-solid fa-dice"></i></a>
+                    <a class="regular-roll" data-action="regularRoll" data-name="{{specialityValue.name}} (De Natura)" data-pvalue="{{../actor.system.peritiae.natura.value}}" data-svalue="{{specialityValue.modifier}}"><i class="fa-solid fa-dice"></i></a>
                     <br><br>
                     {{/each}}
                 </td>
                 <td class="speciality-bonus">
                     {{#each actor.system.peritiae.natura.specialties as |specialityValue specialityKey|}}
-                    <input name="system.peritiae.natura.specialties.{{specialityKey}}.modifier" value="{{specialityValue.modifier}}" data-dtype="number" type="number"/>
+                    <input name="system.peritiae.natura.specialties.{{specialityKey}}.modifier" value="{{specialityValue.modifier}}" type="number"/>
                     <br><br>
                     {{/each}}
                 </td>
                 <td>
                     {{#each actor.system.peritiae.scientia.specialties as |specialityValue specialityKey|}}
-                    <a class="delete-specialty" data-peritiaid="scientia" data-specialityid="{{specialityValue.name}}"><i class="fa-regular fa-trash-can"></i></a>
+                    <a class="delete-specialty" data-action="deleteSpecialty" data-peritiaid="scientia" data-specialityid="{{specialityKey}}"><i class="fa-regular fa-trash-can"></i></a>
                         <br><br>
                     {{/each}}
                 </td>
                 <td class="speciality-name">
                     {{#each actor.system.peritiae.scientia.specialties as |specialityValue specialityKey|}}
-                    <input name="system.peritiae.scientia.specialties.{{specialityKey}}.name" value="{{specialityValue.name}}" data-dtype="text" type="text"/>
+                    <input name="system.peritiae.scientia.specialties.{{specialityKey}}.name" value="{{specialityValue.name}}" type="text"/>
                     <br><br>
                     {{/each}}
                 </td>
                 <td>
                     {{#each actor.system.peritiae.scientia.specialties as |specialityValue specialityKey|}}
-                    <a class="regular-roll" data-name="{{specialityValue.name}} (De Scientia)" data-pvalue="{{../actor.system.peritiae.scientia.value}}" data-svalue="{{specialityValue.modifier}}"><i class="fa-solid fa-dice"></i></a>
+                    <a class="regular-roll" data-action="regularRoll" data-name="{{specialityValue.name}} (De Scientia)" data-pvalue="{{../actor.system.peritiae.scientia.value}}" data-svalue="{{specialityValue.modifier}}"><i class="fa-solid fa-dice"></i></a>
                     <br><br>
                     {{/each}}
                 </td>
                 <td class="speciality-bonus">
                     {{#each actor.system.peritiae.scientia.specialties as |specialityValue specialityKey|}}
-                    <input name="system.peritiae.scientia.specialties.{{specialityKey}}.modifier" value="{{specialityValue.modifier}}" data-dtype="number" type="number"/>
+                    <input name="system.peritiae.scientia.specialties.{{specialityKey}}.modifier" value="{{specialityValue.modifier}}" type="number"/>
                     <br><br>
                     {{/each}}
                 </td>
                 <td>
                     {{#each actor.system.peritiae.societate.specialties as |specialityValue specialityKey|}}
-                    <a class="delete-specialty" data-peritiaid="societate" data-specialityid="{{specialityValue.name}}"><i class="fa-regular fa-trash-can"></i></a>
+                    <a class="delete-specialty" data-action="deleteSpecialty" data-peritiaid="societate" data-specialityid="{{specialityKey}}"><i class="fa-regular fa-trash-can"></i></a>
                         <br><br>
                     {{/each}}
                 </td>
                 <td class="speciality-name">
                     {{#each actor.system.peritiae.societate.specialties as |specialityValue specialityKey|}}
-                    <input name="system.peritiae.societate.specialties.{{specialityKey}}.name" value="{{specialityValue.name}}" data-dtype="text" type="text"/>
+                    <input name="system.peritiae.societate.specialties.{{specialityKey}}.name" value="{{specialityValue.name}}" type="text"/>
                     <br><br>
                     {{/each}}
                 </td>
                 <td>
                     {{#each actor.system.peritiae.societate.specialties as |specialityValue specialityKey|}}
-                    <a class="regular-roll" data-name="{{specialityValue.name}} (De Societate)" data-pvalue="{{../actor.system.peritiae.societate.value}}" data-svalue="{{specialityValue.modifier}}"><i class="fa-solid fa-dice"></i></a>
+                    <a class="regular-roll" data-action="regularRoll" data-name="{{specialityValue.name}} (De Societate)" data-pvalue="{{../actor.system.peritiae.societate.value}}" data-svalue="{{specialityValue.modifier}}"><i class="fa-solid fa-dice"></i></a>
                     <br><br>
                     {{/each}}
                 </td>
                 <td class="speciality-bonus">
                     {{#each actor.system.peritiae.societate.specialties as |specialityValue specialityKey|}}
-                    <input name="system.peritiae.societate.specialties.{{specialityKey}}.modifier" value="{{specialityValue.modifier}}" data-dtype="number" type="number"/>
+                    <input name="system.peritiae.societate.specialties.{{specialityKey}}.modifier" value="{{specialityValue.modifier}}" type="number"/>
                     <br><br>
                     {{/each}}
                 </td>

@@ -1,26 +1,30 @@
-<form class="{{cssClass}} custos" autocomplete="off">
+<div class="custos-sheet">
     <div class="weapon-title">
-        <h2><input name="name" type="text" value="{{item.name}}" placeholder='Provintia' onClick="this.select();"/></h2>
+        <h2><input name="name" type="text" value="{{item.name}}" placeholder='Provintia'/></h2>
     </div>
     <div class="weapon">
         <table class="weapon_line1">
             <tr>
                 <td>
-                    <img class="item-img" src="{{item.img}}" data-edit="img" title="{{name}}"/>
+                    <img class="item-img" src="{{item.img}}" {{#if editable}}data-action="editImage"{{/if}} data-edit="img" />
                 </td>
                 <td>
                     <label>{{localize "CUSTOS.ui.parry"}}</label>
-                    <div><h3><input name="system.parry" type="number" value="{{item.system.parry}}" data-dtype="Number"/></h3></div>
+                    <div><h3><input name="system.parry" type="number" value="{{item.system.parry}}"/></h3></div>
                 </td>
                 <td>
                     <label>{{localize "CUSTOS.ui.weight"}}</label>
-                    <div><h3><input name="system.weight" type="number" value="{{item.system.weight}}" data-dtype="Number"/></h3></div>
+                    <div><h3><input name="system.weight" step="any" type="number" value="{{item.system.weight}}"/></h3></div>
                 </td>
             </tr>
         </table>
     </div>
     <div class="objectsheet">
         <hr>
-        {{editor item.system.description target="system.description" button=true owner=owner editable=true}}
+        {{#if editable}}
+        <prose-mirror name="system.description" value="{{item.system.description}}" data-document-uuid="{{item.uuid}}" toggled>{{{enriched.description}}}</prose-mirror>
+        {{else}}
+        <div class="editor-content">{{{enriched.description}}}</div>
+        {{/if}}
     </div>
-</form>
+</div>

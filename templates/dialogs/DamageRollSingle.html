@@ -20,16 +20,16 @@
             <td>
                 <h3>
                     <label>{{ localize "CUSTOS.ui.damage" }}:&nbsp;&nbsp;</label>
-                    <label name="damage" id="damage" data-dtype="Number" >{{weapondamage}}</label>
+                    <label name="damage" id="damage" >{{weapondamage}}</label>
                 </h3>
             </td>
             <td>
                 <h3>
                     <label>{{ localize "CUSTOS.ui.multiplier" }}:&nbsp;&nbsp;</label>
                     {{#if fixed_multiplier}}
-                        <label name="multiplier" id="multiplier" data-dtype="Number" >{{multiplier}}</label>
+                        <label name="multiplier" id="multiplier" >{{multiplier}}</label>
                     {{else}}
-                        <select class="change_multiplier" name="multiplier" id="multiplier" data-dtype="Number">
+                        <select class="change_multiplier" name="multiplier" id="multiplier">
                             {{selectOptions difficultyCustos selected=multiplier}}
                         </select>
                     {{/if}}
@@ -45,28 +45,28 @@
     </table>
     <table>
         <tr class="image_small">
-            <td class="change_dice" data-sides="3" data-direction="up">
+            <td class="change_dice" data-action="changeDice" data-sides="3" data-direction="up">
                 <img src="/systems/custos/style/icons/up.svg">
             </td>
-            <td class="change_dice" data-sides="4" data-direction="up">
+            <td class="change_dice" data-action="changeDice" data-sides="4" data-direction="up">
                 <img src="/systems/custos/style/icons/up.svg">
             </td>
-            <td class="change_dice" data-sides="5" data-direction="up">
+            <td class="change_dice" data-action="changeDice" data-sides="5" data-direction="up">
                 <img src="/systems/custos/style/icons/up.svg">
             </td>
-            <td class="change_dice" data-sides="6" data-direction="up">
+            <td class="change_dice" data-action="changeDice" data-sides="6" data-direction="up">
                 <img src="/systems/custos/style/icons/up.svg">
             </td>
-            <td class="change_dice" data-sides="8" data-direction="up">
+            <td class="change_dice" data-action="changeDice" data-sides="8" data-direction="up">
                 <img src="/systems/custos/style/icons/up.svg">
             </td>
-            <td class="change_dice" data-sides="10" data-direction="up">
+            <td class="change_dice" data-action="changeDice" data-sides="10" data-direction="up">
                 <img src="/systems/custos/style/icons/up.svg">
             </td>
-            <td class="change_dice" data-sides="12" data-direction="up">
+            <td class="change_dice" data-action="changeDice" data-sides="12" data-direction="up">
                 <img src="/systems/custos/style/icons/up.svg">
             </td>
-            <td class="change_dice" data-sides="20" data-direction="up">
+            <td class="change_dice" data-action="changeDice" data-sides="20" data-direction="up">
                 <img src="/systems/custos/style/icons/up.svg">
             </td>
         </tr>
@@ -97,28 +97,28 @@
             </td>
         </tr>
         <tr class="image_small">
-            <td class="change_dice" data-sides="3" data-direction="down">
+            <td class="change_dice" data-action="changeDice" data-sides="3" data-direction="down">
                 <img src="/systems/custos/style/icons/down.svg">
             </td>
-            <td class="change_dice" data-sides="4" data-direction="down">
+            <td class="change_dice" data-action="changeDice" data-sides="4" data-direction="down">
                 <img src="/systems/custos/style/icons/down.svg">
             </td>
-            <td class="change_dice" data-sides="5" data-direction="down">
+            <td class="change_dice" data-action="changeDice" data-sides="5" data-direction="down">
                 <img src="/systems/custos/style/icons/down.svg">
             </td>
-            <td class="change_dice" data-sides="6" data-direction="down">
+            <td class="change_dice" data-action="changeDice" data-sides="6" data-direction="down">
                 <img src="/systems/custos/style/icons/down.svg">
             </td>
-            <td class="change_dice" data-sides="8" data-direction="down">
+            <td class="change_dice" data-action="changeDice" data-sides="8" data-direction="down">
                 <img src="/systems/custos/style/icons/down.svg">
             </td>
-            <td class="change_dice" data-sides="10" data-direction="down">
+            <td class="change_dice" data-action="changeDice" data-sides="10" data-direction="down">
                 <img src="/systems/custos/style/icons/down.svg">
             </td>
-            <td class="change_dice" data-sides="12" data-direction="down">
+            <td class="change_dice" data-action="changeDice" data-sides="12" data-direction="down">
                 <img src="/systems/custos/style/icons/down.svg">
             </td>
-            <td class="change_dice" data-sides="20" data-direction="down">
+            <td class="change_dice" data-action="changeDice" data-sides="20" data-direction="down">
                 <img src="/systems/custos/style/icons/down.svg">
             </td>
         </tr>
@@ -149,7 +149,7 @@
     </table>
     <table class="button1-cell">
         <tr>
-            <td class="roll-dice">
+            <td class="roll-dice" data-action="rollDice">
                 <div class="button2" style="background-color: var(--crimson); border:5px outset rgb(29, 0, 0);"><h3><label style="color: white;">{{localize "CUSTOS.ui.roll"}}</label></h3></div>
             </td>
         </tr>

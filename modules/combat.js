@@ -1,4 +1,4 @@
-import CombatRollDialogSingle from "../modules/combatRollDialogSingle.js";
+import CombatRollDialogSingle from "./combatRollDialogSingle.js";
 
 export async function CombatSingleRoll (actor, item, target){
     let pvalue=actor.system.peritiae[item.system.peritia].value;
@@ -51,18 +51,18 @@ export async function CombatSingleRoll (actor, item, target){
     let rollname=actor.system.peritiae[item.system.peritia].label;
     let ndice=0;
     let sides=target.system.diceValue
-    for (let [key, value] of Object.entries(target.system.peritiae.one.specialties)) {
+    for (let [key, value] of Object.entries(target.system.peritiae.one?.specialties ?? {})) {
         if (value.name.includes("De Bello")){
             ndice=1;
             
         }
     }
-    for (let [key, value] of Object.entries(target.system.peritiae.two.specialties)) {
+    for (let [key, value] of Object.entries(target.system.peritiae.two?.specialties ?? {})) {
         if (value.name.includes("De Bello")){
             ndice=2;
         }
     }
-    for (let [key, value] of Object.entries(target.system.peritiae.three.specialties)) {
+    for (let [key, value] of Object.entries(target.system.peritiae.three?.specialties ?? {})) {
         if (value.name.includes("De Bello")){
             ndice=3;
         }
@@ -113,7 +113,7 @@ export async function CombatSingleRoll (actor, item, target){
         d12: 0,
         d20: 0
       };
-      new CombatRollDialogSingle(dice).render(true);
+      CombatRollDialogSingle.open(dice);
     }
     else{
       let dice= {
@@ -151,7 +151,7 @@ export async function CombatSingleRoll (actor, item, target){
         d12: 0,
         d20: 0
       };
-      new CombatRollDialogSingle(dice).render(true);
+      CombatRollDialogSingle.open(dice);
     }
 
     

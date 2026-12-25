@@ -1,76 +1,57 @@
-export default class CUSTOS_ITEM_SHEET extends ItemSheet{
-    static get defaultOptions() {
-      return foundry.utils.mergeObject(super.defaultOptions, {
-          classes: ["custos", "sheet", "item"],
-          template: "systems/custos/templates/actors/character.html",
-          width: 420,
-          height: 530
-        });
-  
-    }
-    get template(){
-        return `systems/custos/templates/items/${this.item.type}.html`;
-    }
+import { CHARACTERISTICS, OFFICES, PERITIAE, RANGES, VIRTUTES } from "./config.js";
 
-    getData() {
-      const data = super.getData();
-      data.officeItem = {
-        none: "CUSTOS.ui.none",
-        bellicus: "CUSTOS.ui.warrior",
-        auguralis: "CUSTOS.ui.augur",
-        exploratorius: "CUSTOS.ui.explorer",
-        sapiens: "CUSTOS.ui.savant",
-        legatorius: "CUSTOS.ui.diplomat",
-        interfectorius: "CUSTOS.ui.assassin"
-      }
-      data.virtusItem = {
-        none: "CUSTOS.ui.none",
-        coordinatio: "CUSTOS.virtus.coordinatio",
-        auctoritas: "CUSTOS.virtus.auctoritas",
-        ratio: "CUSTOS.virtus.ratio",
-        vigor: "CUSTOS.virtus.vigor",
-        ingenium: "CUSTOS.virtus.ingenium",
-        sensibilitas: "CUSTOS.virtus.sensibilitas"
-      }
-      data.rangeItem = {
-        cac: "CUSTOS.ui.cac",
-        short: "CUSTOS.ui.short",
-        medium: "CUSTOS.ui.medium",
-        long: "CUSTOS.ui.long"
-      }
-      data.peritiaItem = {
-        bello: "De Bello",
-        corpore: "De Corpore",
-        magia: "De Magia",
-        natura: "De Natura",
-        scientia: "De Scientia",
-        societate: "De Societate"
-      }
-      data.characteristicItem = {
-        none: "CUSTOS.ui.none",
-        slow: "CUSTOS.ui.slow",
-        throwing: "CUSTOS.ui.throwing",
-        twohand: "CUSTOS.ui.twohand",
-        versatile: "CUSTOS.ui.versatile"
-      }
-      return data;
-    }
+const { HandlebarsApplicationMixin } = foundry.applications.api;
+const { ItemSheetV2 } = foundry.applications.sheets;
 
-    activateListeners(html)
-	  {
-		  super.activateListeners(html);
-      html.find('a.use-toggle').click(this._onUseToggle.bind(this));
-    }
+const ITEM_TYPES = ["provintia", "weapon", "armor", "shield", "object", "talent", "ritual", "summoning", "special",
+  "magic"];
 
-    async _onUseToggle(event, data)
-	  {
-      const dataset = event.currentTarget.dataset;
-      event.preventDefault();
-      let value=false;
-      if (dataset.current == "false"){
-        value=true
-      }
-      this.item.update ({'system.used': value})
-		  return;
+export default class CUSTOS_ITEM_SHEET extends HandlebarsApplicationMixin(ItemSheetV2) {
+  /** @override */
+  static DEFAULT_OPTIONS = {
+    classes: ["custos", "item", "themed", "theme-light"],
+    position: { width: 420, height: 530 },
+    window: { resizable: true },
+    form: { submitOnChange: true, closeOnSubmit: false },
+    actions: {
+      useToggle: CUSTOS_ITEM_SHEET.#onUseToggle
     }
+  };
+
+  /** One part per item type, of which only the matching one is rendered. */
+  static PARTS = Object.fromEntries(ITEM_TYPES.map((type) => [type, {
+    template: `systems/custos/templates/items/${type}.html`,
+    scrollable: [""]
+  }]));
+
+  /** @override */
+  _configureRenderOptions(options) {
+    super._configureRenderOptions(options);
+    options.parts = [this.item.type];
   }
+
+  /** @override */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    context.item = this.item;
+    context.owner = this.item.isOwner;
+    context.officeItem = { none: "CUSTOS.ui.none", ...OFFICES };
+    context.virtusItem = VIRTUTES;
+    context.rangeItem = RANGES;
+    context.peritiaItem = PERITIAE;
+    context.characteristicItem = CHARACTERISTICS;
+    const TextEditor = foundry.applications.ux.TextEditor.implementation;
+    context.enriched = {
+      description: await TextEditor.enrichHTML(this.item.system.description, {
+        secrets: this.item.isOwner,
+        relativeTo: this.item
+      })
+    };
+    return context;
+  }
+
+  static async #onUseToggle() {
+    if (!this.isEditable) return;
+    await this.item.update({ "system.used": !this.item.system.used });
+  }
+}

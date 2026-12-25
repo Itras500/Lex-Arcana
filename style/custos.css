@@ -1222,3 +1222,89 @@
       opacity: 1;
     }
   }
+
+/* ---------------------------------------- */
+/*  ApplicationV2                           */
+/* ---------------------------------------- */
+
+.custos.sheet .window-content {
+    color: var(--main-font-color);
+    padding: 8px;
+    overflow: hidden auto;
+}
+
+.custos.sheet.actor .window-content {
+    overflow: hidden;
+}
+
+.custos.sheet.actor .custos-sheet,
+.custos.sheet.actor .charsheet {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+}
+
+.custos.sheet .sheet-tabs {
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: space-around;
+    gap: 0;
+}
+
+.custos.sheet .sheet-tabs .item {
+    flex: 1;
+    padding: 4px;
+    text-align: center;
+}
+
+.custos.sheet .sheet-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden auto;
+}
+
+.custos.sheet .sheet-body > .tab:not(.active) {
+    display: none;
+}
+
+.custos.sheet [data-action] {
+    cursor: pointer;
+}
+
+.custos.sheet prose-mirror {
+    height: calc(100% - 20px);
+    min-height: 100px;
+}
+
+.custos-roll-dialog .window-content {
+    padding: 8px;
+}
+
+.custos-roll-dialog [data-action],
+.chat-message .spend,
+.chat-message .damage,
+.chat-message .damageapply {
+    cursor: pointer;
+}
+
+.creatio-warnings {
+    margin: 8px 0;
+    color: var(--crimson);
+    text-align: left;
+}
+
+/* The round inputs are too small for the default padding and the spin buttons */
+.custos.sheet input[type="number"],
+.custos-roll-dialog input[type="number"] {
+    padding: 0;
+    text-align: center;
+    appearance: textfield;
+}
+
+.custos.sheet input[type="number"]::-webkit-inner-spin-button,
+.custos.sheet input[type="number"]::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}

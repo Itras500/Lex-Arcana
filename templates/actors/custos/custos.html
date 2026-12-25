@@ -1,45 +1,49 @@
-<form class="{{cssClass}}" autocomplete="off">
+<div class="custos-sheet">
   <div class="charsheet">
     <nav class="sheet-tabs tabs" data-group="primary">
-      <a class="item" data-tab="virtutes-tab">{{localize "CUSTOS.ui.tab.general"}}</a>
-      <a class="item" data-tab="inventory-tab">{{localize "CUSTOS.ui.tab.inventory"}}</a> 
-      <a class="item" data-tab="magic-tab">{{localize "CUSTOS.ui.tab.magic"}}</a> 
+      <a class="item {{tabs.virtutes-tab.cssClass}}" data-action="tab" data-group="primary" data-tab="virtutes-tab">{{localize "CUSTOS.ui.tab.general"}}</a>
+      <a class="item {{tabs.inventory-tab.cssClass}}" data-action="tab" data-group="primary" data-tab="inventory-tab">{{localize "CUSTOS.ui.tab.inventory"}}</a> 
+      <a class="item {{tabs.magic-tab.cssClass}}" data-action="tab" data-group="primary" data-tab="magic-tab">{{localize "CUSTOS.ui.tab.magic"}}</a> 
       {{#if settings.enableCreatio}}
-        <a class="item" data-tab="creatio-tab">Creatio</a>
+        <a class="item {{tabs.creatio-tab.cssClass}}" data-action="tab" data-group="primary" data-tab="creatio-tab">Creatio</a>
       {{/if}}
-      <a class="item" data-tab="curriculum-tab">Curriculum</a>  
-      <a class="item" data-tab="notes-tab">{{localize "CUSTOS.ui.tab.notes"}}</a>      
+      <a class="item {{tabs.curriculum-tab.cssClass}}" data-action="tab" data-group="primary" data-tab="curriculum-tab">Curriculum</a>  
+      <a class="item {{tabs.notes-tab.cssClass}}" data-action="tab" data-group="primary" data-tab="notes-tab">{{localize "CUSTOS.ui.tab.notes"}}</a>      
     </nav>
       
     {{!-- Item Sheet Body --}}
     <section class="sheet-body">
       {{!-- Virtutes Tab --}}
-      <div class="tab virtutes-tab" data-group="primary" data-tab="virtutes-tab">
-        {{> "/systems/custos/templates/actors/custos/parts/virtutes.html"}}
+      <div class="tab virtutes-tab {{tabs.virtutes-tab.cssClass}}" data-group="primary" data-tab="virtutes-tab">
+        {{> "systems/custos/templates/actors/custos/parts/virtutes.html"}}
       </div>
       {{!-- Inventory Tab --}}
-      <div class="tab inventory-tab" data-group="primary" data-tab="inventory-tab">
-        {{> "/systems/custos/templates/actors/custos/parts/inventory.html"}}
+      <div class="tab inventory-tab {{tabs.inventory-tab.cssClass}}" data-group="primary" data-tab="inventory-tab">
+        {{> "systems/custos/templates/actors/custos/parts/inventory.html"}}
       </div>
       {{!-- Magic Tab --}}
-      <div class="tab magic-tab" data-group="primary" data-tab="magic-tab">
-        {{> "/systems/custos/templates/actors/custos/parts/magic.html"}}
+      <div class="tab magic-tab {{tabs.magic-tab.cssClass}}" data-group="primary" data-tab="magic-tab">
+        {{> "systems/custos/templates/actors/custos/parts/magic.html"}}
       </div>
       {{!-- Creatio Tab --}}
-      <div class="tab creatio-tab" data-group="primary" data-tab="creatio-tab">
-        {{> "/systems/custos/templates/actors/custos/parts/creatio.html"}}
+      <div class="tab creatio-tab {{tabs.creatio-tab.cssClass}}" data-group="primary" data-tab="creatio-tab">
+        {{> "systems/custos/templates/actors/custos/parts/creatio.html"}}
       </div>
       {{!-- Curriculum Tab --}}
-      <div class="tab curriculum-tab" data-group="primary" data-tab="curriculum-tab">
-        {{> "/systems/custos/templates/actors/custos/parts/curriculum.html"}}
+      <div class="tab curriculum-tab {{tabs.curriculum-tab.cssClass}}" data-group="primary" data-tab="curriculum-tab">
+        {{> "systems/custos/templates/actors/custos/parts/curriculum.html"}}
       </div>
       {{!-- Notes Tab --}}
-      <div class="tab notes-tab" data-group="primary" data-tab="notes-tab">
+      <div class="tab notes-tab {{tabs.notes-tab.cssClass}}" data-group="primary" data-tab="notes-tab">
         <div class="custossheet">
           <hr>
-          {{editor actor.system.notes target="system.notes" button=true owner=owner editable=true}}
+          {{#if editable}}
+        <prose-mirror name="system.notes" value="{{actor.system.notes}}" data-document-uuid="{{actor.uuid}}" toggled>{{{enriched.notes}}}</prose-mirror>
+        {{else}}
+        <div class="editor-content">{{{enriched.notes}}}</div>
+        {{/if}}
         </div>
       </div>
     </section>
   </div>
-</form>
+</div>

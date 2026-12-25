@@ -12,7 +12,6 @@
     "TYPES.Item.summoning": "Indigitamenta",
     "TYPES.Item.special": "Capacità Speciale",
     "TYPES.Item.magic": "Potere Magico",
-
     "CUSTOS.ui.tab.general": "Generale",
     "CUSTOS.ui.tab.notes": "Note",
     "CUSTOS.ui.tab.inventory": "Inventario",
@@ -127,7 +126,6 @@
     "CUSTOS.ui.die": "morto",
     "CUSTOS.ui.notallowed": "Non ti è permesso",
     "CUSTOS.ui.togglepietas": "Fato",
-
     "CUSTOS.chat.failure": "Fallimento",
     "CUSTOS.chat.failureweapon": "Fallisce nel battere la difficoltà dell'arma",
     "CUSTOS.chat.spendPietas": "Spende Pietas",
@@ -146,7 +144,6 @@
     "CUSTOS.chat.damageroll": "Danno Totale",
     "CUSTOS.chat.damageapply": "->  Applica il Danno al Bersaglio  <-",
     "CUSTOS.chat.armorroll": "Tiro Armatura",
-
     "CUSTOS.ui.diceValue": "Dado di Valore",
     "CUSTOS.ui.size": "Taglia",
     "CUSTOS.ui.danger": "Pericolo",
@@ -156,15 +153,12 @@
     "CUSTOS.ui.success1": "GdS I",
     "CUSTOS.ui.success2": "GdS II",
     "CUSTOS.ui.success3": "GdS III",
-
     "CUSTOS.config.enablePietasonTieName": "Abilita Pietas in caso di Pareggio",
     "CUSTOS.config.enablePietasonTieHint": "Consente di spendere Pietas per trasformare un pareggio in un successo",
     "CUSTOS.config.enableCreatioName": "Abilita la schermata del Foglio di Lavoro",
     "CUSTOS.config.enableCreatioHint": "Rende visibile nella scheda del personaggio la schermata del Foglio di Lavoro",
     "CUSTOS.config.useFixedValuesName": "Utilizza valori corretti di Pietas e Salute",
     "CUSTOS.config.useFixedValuesHint": "Corregge un errore presente nei primi PDF della versione spagnola del regolamento, originariamente utilizzato per creare questo Game System.",
-
-
     "CUSTOS.status.treated": "Cura",
     "CUSTOS.status.fatigued": "Affaticato",
     "CUSTOS.status.cursed": "Maledetto",
@@ -175,12 +169,19 @@
     "CUSTOS.status.unconcious": "Incosciente",
     "CUSTOS.status.dying": "Morente",
     "CUSTOS.status.surprised": "Sorpreso",
-
     "CUSTOS.virtus.coordinatio": "Coordinatio",
     "CUSTOS.virtus.auctoritas": "Auctoritas",
     "CUSTOS.virtus.ratio": "Ratio",
     "CUSTOS.virtus.vigor": "Vigor",
     "CUSTOS.virtus.ingenium": "Ingenium",
-    "CUSTOS.virtus.sensibilitas": "Sensibilitas"
-
+    "CUSTOS.virtus.sensibilitas": "Sensibilitas",
+    "CUSTOS.creatio.standard": "Metodo standard: 11, 9, 7, 7, 5, 3",
+    "CUSTOS.creatio.values": "I sei valori in alto non sono assegnati ciascuno a una virtus.",
+    "CUSTOS.creatio.split": "{name}: {spent} punti su {value} sono distribuiti tra le peritiae.",
+    "CUSTOS.creatio.range": "{name} è {value}, ma deve essere compreso tra 3 e 18.",
+    "CUSTOS.creatio.office": "{name} deve essere almeno 15 per l'officium scelto.",
+    "CUSTOS.creatio.minimum": "Almeno una peritia deve essere 15 o più.",
+    "CUSTOS.creatio.multiplierTotal": "Curriculum: {total} punti moltiplicatore su 24 sono distribuiti.",
+    "CUSTOS.creatio.multiplierRange": "Curriculum: ogni moltiplicatore deve essere compreso tra x2 e x10.",
+    "CUSTOS.creatio.multiplierOffice": "Curriculum: nessun moltiplicatore può essere superiore a quello di {name}."
 }

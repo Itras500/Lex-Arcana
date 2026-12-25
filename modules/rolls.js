@@ -142,7 +142,7 @@ export async function RegularDiceRoll (diceData)
             rollResult="<td class=\"failure\">"+game.i18n.localize("CUSTOS.chat.failure")+"</td>"
         }
     }
-    let renderedRoll = await renderTemplate("systems/custos/templates/chat/simpleTestResult.html", { 
+    let renderedRoll = await foundry.applications.handlebars.renderTemplate("systems/custos/templates/chat/simpleTestResult.html", { 
         pjName: actor.name,
         pjImage: actor.img,
         rollTitle: rollTitle,
@@ -205,7 +205,7 @@ export async function RegularNPCDiceRoll (diceData)
         }
 	}while(explode);
  
-    let renderedRoll = await renderTemplate("systems/custos/templates/chat/simpleTestResult.html", { 
+    let renderedRoll = await foundry.applications.handlebars.renderTemplate("systems/custos/templates/chat/simpleTestResult.html", { 
         pjName: actor.name,
         pjImage: actor.img,
         rollTitle: "<br>",
@@ -350,20 +350,14 @@ export async function SingleCombatRoll (diceData)
             }    
         }
 	}while(explode);
-    let targetrolltext=""
-    for (let i = 0; i < Number(targetndice); i++) {
-        if (targetrolltext==""){
-            targetrolltext+="1d"+diceData.targetsides+"[grey]"
-        }
-        else {
-            targetrolltext+="+1d"+diceData.targetsides+"[grey]"
-        }    
-    }
+    let targetdice=Array(targetndice).fill("1d"+diceData.targetsides+"[grey]")
     if (Number(diceData.bonus)<0){
-        targetrolltext+="+1d"+Math.abs(Number(diceData.bonus))+"[grey]"
+        targetdice.push("1d"+Math.abs(Number(diceData.bonus))+"[grey]")
         targetndice++
     }
-    do
+    let targetrolltext=targetdice.join("+")
+    //a target without De Bello has no dice to roll
+    if (targetndice>0) do
 	{
         explode=false;
 		let targetRoll = new Roll (targetrolltext)
@@ -674,7 +668,7 @@ export async function SingleCombatRoll (diceData)
             }
         }
     }
-    let renderedRoll = await renderTemplate("systems/custos/templates/chat/combatTestResult.html", { 
+    let renderedRoll = await foundry.applications.handlebars.renderTemplate("systems/custos/templates/chat/combatTestResult.html", { 
         pjName: actor.name,
         pjImage: actor.img,
         targetImage: targetimage,
@@ -933,7 +927,7 @@ export async function RangedCombatRoll (diceData)
         }
 
     }
-    let renderedRoll = await renderTemplate("systems/custos/templates/chat/combatTestResultRanged.html", { 
+    let renderedRoll = await foundry.applications.handlebars.renderTemplate("systems/custos/templates/chat/combatTestResultRanged.html", { 
         pjName: actor.name,
         pjImage: actor.img,
         targetImage: targetimage,
@@ -1072,7 +1066,11 @@ export async function SingleDamageRoll (diceData)
 	}while(explode);
     let armorRoll=0;
     let armorRollText="1d"+diceData.armor+"[grey]"
-    do
+    //without armor there is no die to roll
+    if (Number(diceData.armor)<=0){
+        armordicelist="0"
+    }
+    else do
 	{
         explode=false;
 		let roll = new Roll(armorRollText);
@@ -1105,7 +1103,7 @@ export async function SingleDamageRoll (diceData)
     else{
         rollResult+="</tr><tr><td class=\"success\">"+game.i18n.localize("CUSTOS.chat.nodamage")+"</td>"
     }
-    let renderedRoll = await renderTemplate("systems/custos/templates/chat/damageTestResult.html", { 
+    let renderedRoll = await foundry.applications.handlebars.renderTemplate("systems/custos/templates/chat/damageTestResult.html", { 
         pjName: diceData.pjName,
         pjImage: diceData.pjImage,
         rollTitle: rollTitle,

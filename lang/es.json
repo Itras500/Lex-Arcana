@@ -12,7 +12,6 @@
     "TYPES.Item.summoning": "Indigitamentum",
     "TYPES.Item.special": "Habilidad Especial",
     "TYPES.Item.magic": "Poder Mágico",
-
     "CUSTOS.ui.tab.general": "General",
     "CUSTOS.ui.tab.notes": "Notas",
     "CUSTOS.ui.tab.inventory": "Inventario",
@@ -127,7 +126,6 @@
     "CUSTOS.ui.die": "ha muerto",
     "CUSTOS.ui.notallowed": "No tienes permiso para hacer eso",
     "CUSTOS.ui.togglepietas": "Destino",
-
     "CUSTOS.chat.failure": "Fallo",
     "CUSTOS.chat.failureweapon": "No supera la dificultad del arma",
     "CUSTOS.chat.spendPietas": "Gastar Pietas",
@@ -146,7 +144,6 @@
     "CUSTOS.chat.damageroll": "Daño total",
     "CUSTOS.chat.damageapply": "->  Aplicar daño a objetivo  <-",
     "CUSTOS.chat.armorroll": "Tirada de armadura",
-
     "CUSTOS.ui.diceValue": "Valor de Dado",
     "CUSTOS.ui.size": "Tamaño",
     "CUSTOS.ui.danger": "Peligro",
@@ -156,14 +153,12 @@
     "CUSTOS.ui.success1": "GdE I",
     "CUSTOS.ui.success2": "GdE II",
     "CUSTOS.ui.success3": "GdE III",
-
     "CUSTOS.config.enablePietasonTieName": "Permitir Pietas en Empate",
     "CUSTOS.config.enablePietasonTieHint": "Permite gastar Pietas para convertir un empate en un éxito.",
     "CUSTOS.config.enableCreatioName": "Activar pestaña de Creatio",
     "CUSTOS.config.enableCreatioHint": "Activala para tener la pestaña de Creatio visible en la hoja de personaje",
     "CUSTOS.config.useFixedValuesName": "Usar Valores Corregidos de Salud y Pietas por Oficio",
     "CUSTOS.config.useFixedValuesHint": "Activa para usar los valores de Salud y Pietas por Oficio tal cual aparecen en la última versión del PDF (ENG).",
-
     "CUSTOS.status.treated": "Tratado",
     "CUSTOS.status.fatigued": "Fatigado",
     "CUSTOS.status.cursed": "Maldito",
@@ -174,11 +169,19 @@
     "CUSTOS.status.unconcious": "Inconsciente",
     "CUSTOS.status.dying": "Moribundo",
     "CUSTOS.status.surprised": "Sorprendido",
-
     "CUSTOS.virtus.coordinatio": "Coordinatio",
     "CUSTOS.virtus.auctoritas": "Auctoritas",
     "CUSTOS.virtus.ratio": "Ratio",
     "CUSTOS.virtus.vigor": "Vigor",
     "CUSTOS.virtus.ingenium": "Ingenium",
-    "CUSTOS.virtus.sensibilitas": "Sensibilitas"
+    "CUSTOS.virtus.sensibilitas": "Sensibilitas",
+    "CUSTOS.creatio.standard": "Método estándar: 11, 9, 7, 7, 5, 3",
+    "CUSTOS.creatio.values": "Los seis valores superiores no están asignados a una virtus cada uno.",
+    "CUSTOS.creatio.split": "{name}: {spent} de {value} puntos están repartidos entre las peritiae.",
+    "CUSTOS.creatio.range": "{name} es {value}, pero debe estar entre 3 y 18.",
+    "CUSTOS.creatio.office": "{name} debe ser al menos 15 para el officium elegido.",
+    "CUSTOS.creatio.minimum": "Al menos una peritia debe ser 15 o más.",
+    "CUSTOS.creatio.multiplierTotal": "Curriculum: {total} de 24 puntos de multiplicador están repartidos.",
+    "CUSTOS.creatio.multiplierRange": "Curriculum: cada multiplicador debe estar entre x2 y x10.",
+    "CUSTOS.creatio.multiplierOffice": "Curriculum: ningún multiplicador puede ser mayor que el de {name}."
 }

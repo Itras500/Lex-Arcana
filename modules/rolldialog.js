@@ -1,333 +1,102 @@
-import {RegularDiceRoll} from "../modules/rolls.js";
-export default class RegularRollDialog extends FormApplication {
-    constructor(dataset) {
-	    super(dataset);
+import { RegularDiceRoll } from "./rolls.js";
+import { confirmDialog } from "./confirm.js";
+import { DIFFICULTIES } from "./config.js";
+
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+
+const DICE = [3, 4, 5, 6, 8, 10, 12, 20];
+
+/**
+ * Base class of the dialogs in which a pool of points is spent on up to three dice.
+ * The state of the dialog lives in `this.data`.
+ */
+export class PoolRollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
+  constructor(data, options = {}) {
+    super(options);
+    this.data = { current: 0, ndice: 0, ...Object.fromEntries(DICE.map((d) => [`d${d}`, 0])), ...data };
+  }
+
+  /** @override */
+  static DEFAULT_OPTIONS = {
+    id: "custos-roll-dialog",
+    classes: ["custos-roll-dialog", "themed", "theme-light"],
+    position: { width: 580, height: "auto" },
+    actions: {
+      changeDice: PoolRollDialog.#onChangeDice,
+      rollDice: PoolRollDialog.#onRollDice
     }
+  };
 
-    static get defaultOptions() {
-        return foundry.utils.mergeObject(super.defaultOptions, {
-            id: "custos-roll-dialog",
-            title: "",
-            template: "/systems/custos/templates/dialogs/regularRoll.html",
-            classes: [ "custos-roll-dialog" ],
-            popout: false,
-            buttons: [],
-        });
+  /** Close a dialog which is still open and show a new one. */
+  static async open(data) {
+    await foundry.applications.instances.get("custos-roll-dialog")?.close({ animate: false });
+    return new this(data).render({ force: true });
+  }
+
+  /** @override */
+  get title() {
+    return this.data.rollTitle ?? "";
+  }
+
+  /** @override */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    return Object.assign(context, this.data);
+  }
+
+  /** Read inputs of the form into the state of the dialog. */
+  _readForm() {}
+
+  /** Perform the roll with a copy of the state of the dialog. */
+  async _roll(_diceData) {
+    throw new Error("A subclass of PoolRollDialog must implement _roll");
+  }
+
+  static async #onChangeDice(_event, target) {
+    this._readForm();
+    const { sides, direction } = target.dataset;
+    const key = `d${sides}`;
+    // Cycle through 0 to 3 dice
+    this.data[key] = (this.data[key] + (direction === "up" ? 1 : 3)) % 4;
+    this.data.current = DICE.reduce((total, d) => total + (this.data[`d${d}`] * d), 0);
+    this.data.ndice = DICE.reduce((total, d) => total + this.data[`d${d}`], 0);
+    await this.render();
+  }
+
+  static async #onRollDice() {
+    this._readForm();
+    const { ndice, current, total } = this.data;
+    if (ndice === 0) return ui.notifications.warn("CUSTOS.ui.nodice", { localize: true });
+    if (ndice > 3) return ui.notifications.warn("CUSTOS.ui.manydice", { localize: true });
+    if (current > total) return ui.notifications.warn("CUSTOS.ui.manypoints", { localize: true });
+    const diceData = { ...this.data };
+    if (current < total) {
+      if (!(await confirmDialog("CUSTOS.ui.fewpointsTitle", "CUSTOS.ui.fewpoints"))) return;
+      diceData.total = current;
     }
+    this.close();
+    await this._roll(diceData);
+  }
+}
 
-    /** @override */
-    getData(dataset)
-    {
-        let data= {
-            fatigued: this.object.fatigued,
-            actor_id: this.object.actor_id,
-            rollTitle: this.object.rollTitle,
-            fixed_dif: this.object.fixed_dif,
-            dif: this.object.dif,
-            current: this.object.current,
-            total: this.object.total,
-            ndice: this.object.ndice,
-            d3: this.object.d3,
-            d4: this.object.d4,
-            d5: this.object.d5,
-            d6: this.object.d6,
-            d8: this.object.d8,
-            d10: this.object.d10,
-            d12: this.object.d12,
-            d20: this.object.d20
-        };
-        data.difficultyCustos = {
-            3: "CUSTOS.ui.easy",
-            6: "CUSTOS.ui.normal",
-            9: "CUSTOS.ui.challenging",
-            12: "CUSTOS.ui.hard",
-            15: "CUSTOS.ui.veryhard",
-            18:  "CUSTOS.ui.extreme"
-          }
-        return data;
-    }
+export default class RegularRollDialog extends PoolRollDialog {
+  /** @override */
+  static PARTS = {
+    dialog: { template: "systems/custos/templates/dialogs/regularRoll.html" }
+  };
 
-    activateListeners(html)
-    {
-        super.activateListeners(html);
-        html.find(".roll-dice").on('click', this._onDieRoll.bind(this));
-        html.find(".change_dice").on('click', this._onChangeDice.bind(this));
-    }
-    
-    async _onDieRoll(event)
-    {
-        event.preventDefault();
-        const element = event.currentTarget;
-        let diceData={}
-        if (this.object.ndice == 0){
-            ui.notifications.warn(game.i18n.localize("CUSTOS.ui.nodice"));
-            return;
-        }
-        if (Number(this.object.ndice) > 3){
-            ui.notifications.warn(game.i18n.localize("CUSTOS.ui.manydice"));
-            return;
-        }
+  /** @override */
+  async _prepareContext(options) {
+    return Object.assign(await super._prepareContext(options), { difficultyCustos: DIFFICULTIES });
+  }
 
-        if (Number(this.object.current) > Number(this.object.total)){
-            ui.notifications.warn(game.i18n.localize("CUSTOS.ui.manypoints"));
-            return;
-        }
+  /** @override */
+  _readForm() {
+    if (!this.data.fixed_dif) this.data.dif = Number(this.element.querySelector("[name=difficulty]").value);
+  }
 
-        if (Number(this.object.current) < Number(this.object.total)){
-            ui.notifications.warn(game.i18n.localize("CUSTOS.ui.fewpoints"));
-            if (this.object.fixed_dif==true){
-                this.object.dif=this.object.dif;
-            }
-            else{
-                this.object.dif= document.getElementById("difficulty").value;
-            }
-            Dialog.confirm
-            ({
-		        title: game.i18n.localize("CUSTOS.ui.fewpointsTitle"),
-			    content: game.i18n.localize("CUSTOS.ui.fewpoints"),
-			    yes: () => {
-                    diceData= {
-                        difficulty: this.object.dif,
-                        rollTitle: this.object.rollTitle,
-                        actor_id: this.object.actor_id,
-                        current: this.object.current,
-                        total: this.object.current,
-                        ndice: this.object.ndice,
-                        d3: this.object.d3,
-                        d4: this.object.d4,
-                        d5: this.object.d5,
-                        d6: this.object.d6,
-                        d8: this.object.d8,
-                        d10: this.object.d10,
-                        d12: this.object.d12,
-                        d20: this.object.d20
-                    };
-                    RegularDiceRoll (diceData)
-                    this.close();
-                },
-			    no: () => {return},
-			    defaultYes: false
-		    });
-        }
-
-        if (Number(this.object.current) == Number(this.object.total)){
-            if (this.object.fixed_dif==true){
-                this.object.dif=this.object.dif;
-            }
-            else{
-                this.object.dif= document.getElementById("difficulty").value;
-            }
-            diceData= {
-                difficulty: this.object.dif,
-                actor_id: this.object.actor_id,
-                rollTitle: this.object.rollTitle,
-                current: this.object.current,
-                total: this.object.total,
-                ndice: this.object.ndice,
-                d3: this.object.d3,
-                d4: this.object.d4,
-                d5: this.object.d5,
-                d6: this.object.d6,
-                d8: this.object.d8,
-                d10: this.object.d10,
-                d12: this.object.d12,
-                d20: this.object.d20
-            };
-            RegularDiceRoll (diceData)
-            this.close();
-        }
-        
-    }
-
-    _onChangeDice(event)
-    {
-        const element = event.currentTarget;
-        const dataset = event.currentTarget.dataset;
-        if (this.object.fixed_dif==true){
-            this.object.dif=this.object.dif;
-        }
-        else{
-            this.object.dif= document.getElementById("difficulty").value;
-        }
-        if (dataset.direction=="up")
-        {
-            switch (dataset.sides){
-                case '3':
-                {
-                    if (this.object.d3 < 3){
-                        this.object.d3++;
-                    }
-                    else{
-                        this.object.d3=0;
-                    }
-                    
-                    break;
-                }
-                case '4':
-                {
-                    if (this.object.d4 < 3){
-                        this.object.d4++;
-                    }
-                    else{
-                        this.object.d4=0;
-                    }
-                    break;   
-                }
-                case '5':
-                {
-                    if (this.object.d5 < 3){
-                        this.object.d5++;
-                    }
-                    else{
-                        this.object.d5=0;
-                    }
-                    break;   
-                }
-                case '6':
-                {
-                    if (this.object.d6 < 3){
-                        this.object.d6++;
-                    }
-                    else{
-                        this.object.d6=0;
-                    }
-                    break;   
-                }
-                case '8':
-                {
-                    if (this.object.d8 < 3){
-                        this.object.d8++;
-                    }
-                    else{
-                        this.object.d8=0;
-                    }
-                    break;   
-                }
-                case '10':
-                {
-                    if (this.object.d10 < 3){
-                        this.object.d10++;
-                    }
-                    else{
-                        this.object.d10=0;
-                    }
-                    break;   
-                }
-                case '12':
-                {
-                    if (this.object.d12 < 3){
-                        this.object.d12++;
-                    }
-                    else{
-                        this.object.d12=0;
-                    }
-                    break;   
-                }
-                case '20':
-                {
-                    if (this.object.d20 < 3){
-                        this.object.d20++;
-                    }
-                    else{
-                        this.object.d20=0;
-                    }
-                    break;   
-                }
-                
-            }
-        }
-        else
-        {
-            switch (dataset.sides){
-                case '3':
-                {
-                    if (this.object.d3 > 0){
-                        this.object.d3--;
-                    }
-                    else{
-                        this.object.d3=3;
-                    }
-                    
-                    break;
-                }
-                case '4':
-                {
-                    if (this.object.d4 > 0){
-                        this.object.d4--;
-                    }
-                    else{
-                        this.object.d4=3;
-                    }
-                    break;   
-                }
-                case '5':
-                {
-                    if (this.object.d5 > 0){
-                        this.object.d5--;
-                    }
-                    else{
-                        this.object.d5=3;
-                    }
-                    break;   
-                }
-                case '6':
-                {
-                    if (this.object.d6 > 0){
-                        this.object.d6--;
-                    }
-                    else{
-                        this.object.d6=3;
-                    }
-                    break;   
-                }
-                case '8':
-                {
-                    if (this.object.d8 > 0){
-                        this.object.d8--;
-                    }
-                    else{
-                        this.object.d8=3;
-                    }
-                    break;   
-                }
-                case '10':
-                {
-                    if (this.object.d10 > 0){
-                        this.object.d10--;
-                    }
-                    else{
-                        this.object.d10=3;
-                    }
-                    break;   
-                }
-                case '12':
-                {
-                    if (this.object.d12 > 0){
-                        this.object.d12--;
-                    }
-                    else{
-                        this.object.d12=3;
-                    }
-                    break;   
-                }
-                case '20':
-                {
-                    if (this.object.d20 > 0){
-                        this.object.d20--;
-                    }
-                    else{
-                        this.object.d20=3;
-                    }
-                    break;   
-                }
-                
-            }
-        }
-        
-
-        this.object.current=(this.object.d3*3)+(this.object.d4*4)+(this.object.d5*5)+(this.object.d6*6)+(this.object.d8*8)+(this.object.d10*10)+(this.object.d12*12)+(this.object.d20*20)
-        this.object.ndice=this.object.d3+this.object.d4+this.object.d5+this.object.d6+this.object.d8+this.object.d10+this.object.d12+this.object.d20
-        this.render()
-    }
-
+  /** @override */
+  async _roll(diceData) {
+    await RegularDiceRoll({ ...diceData, difficulty: diceData.dif });
+  }
 }

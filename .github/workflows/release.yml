@@ -1,0 +1,29 @@
+name: Release
+
+# Pushing a tag like 1.4.0 builds custos.zip and publishes it together with system.json.
+on:
+  push:
+    tags: ["[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point the manifest to this repository and tag
+        run: |
+          test "$(jq -r .version system.json)" = "$GITHUB_REF_NAME"
+          jq --arg repo "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --arg tag "$GITHUB_REF_NAME" '
+            .url = $repo
+            | .manifest = "\($repo)/releases/latest/download/system.json"
+            | .download = "\($repo)/releases/download/\($tag)/custos.zip"
+          ' system.json > system.tmp && mv system.tmp system.json
+      - name: Package
+        run: zip -r custos.zip . -x '.git/*' '.github/*' custos.zip
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" system.json custos.zip --repo "$GITHUB_REPOSITORY" --title "Custos $GITHUB_REF_NAME" --notes "Foundry VTT V14" --latest

@@ -12,7 +12,6 @@
     "TYPES.Item.summoning": "Summoning",
     "TYPES.Item.special": "Special Ability",
     "TYPES.Item.magic": "Magic Power",
-
     "CUSTOS.ui.tab.general": "General",
     "CUSTOS.ui.tab.notes": "Notes",
     "CUSTOS.ui.tab.inventory": "Inventory",
@@ -127,7 +126,6 @@
     "CUSTOS.ui.die": "died",
     "CUSTOS.ui.notallowed": "You are not allowed to do that",
     "CUSTOS.ui.togglepietas": "Fate",
-
     "CUSTOS.chat.failure": "Failure",
     "CUSTOS.chat.failureweapon": "Fails to meet weapon difficulty",
     "CUSTOS.chat.spendPietas": "Expend Pietas",
@@ -146,7 +144,6 @@
     "CUSTOS.chat.damageroll": "Total Damage",
     "CUSTOS.chat.damageapply": "->  Apply damage to target  <-",
     "CUSTOS.chat.armorroll": "Armor roll",
-
     "CUSTOS.ui.diceValue": "Dice Value",
     "CUSTOS.ui.size": "Size",
     "CUSTOS.ui.danger": "Danger",
@@ -156,15 +153,12 @@
     "CUSTOS.ui.success1": "DoS I",
     "CUSTOS.ui.success2": "DoS II",
     "CUSTOS.ui.success3": "DoS III",
-
     "CUSTOS.config.enablePietasonTieName": "Enable Pietas on Tie",
     "CUSTOS.config.enablePietasonTieHint": "Allow to expend pietas to change a tie into a success",
     "CUSTOS.config.enableCreatioName": "Enable Creatio tab",
     "CUSTOS.config.enableCreatioHint": "Allows to have the Creatio tab visible in the character sheet",
     "CUSTOS.config.useFixedValuesName": "Use Fixed Office Health and Pietas Values",
     "CUSTOS.config.useFixedValuesHint": "Enable to use Office Health and Pietas values as they appear in latest PDF version.",
-
-
     "CUSTOS.status.treated": "Treated",
     "CUSTOS.status.fatigued": "Fatigued",
     "CUSTOS.status.cursed": "Cursed",
@@ -175,12 +169,19 @@
     "CUSTOS.status.unconcious": "Unconcious",
     "CUSTOS.status.dying": "Dying",
     "CUSTOS.status.surprised": "Surprised",
-
     "CUSTOS.virtus.coordinatio": "Coordinatio",
     "CUSTOS.virtus.auctoritas": "Auctoritas",
     "CUSTOS.virtus.ratio": "Ratio",
     "CUSTOS.virtus.vigor": "Vigor",
     "CUSTOS.virtus.ingenium": "Ingenium",
-    "CUSTOS.virtus.sensibilitas": "Sensibilitas"
-
+    "CUSTOS.virtus.sensibilitas": "Sensibilitas",
+    "CUSTOS.creatio.standard": "Standard method: 11, 9, 7, 7, 5, 3",
+    "CUSTOS.creatio.values": "The six values at the top are not all assigned to one virtus each.",
+    "CUSTOS.creatio.split": "{name}: {spent} of {value} points are distributed to the peritiae.",
+    "CUSTOS.creatio.range": "{name} is {value}, but must be between 3 and 18.",
+    "CUSTOS.creatio.office": "{name} must be at least 15 for the chosen office.",
+    "CUSTOS.creatio.minimum": "At least one peritia must be 15 or higher.",
+    "CUSTOS.creatio.multiplierTotal": "Curriculum: {total} of 24 multiplier points are distributed.",
+    "CUSTOS.creatio.multiplierRange": "Curriculum: each multiplier must be between x2 and x10.",
+    "CUSTOS.creatio.multiplierOffice": "Curriculum: no multiplier may be higher than the one of {name}."
 }

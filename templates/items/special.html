@@ -1,12 +1,12 @@
-<form class="{{cssClass}} custos" autocomplete="off">
+<div class="custos-sheet">
     <div class="weapon-title">
-        <h2><input name="name" type="text" value="{{item.name}}" placeholder='Provintia' onClick="this.select();"/></h2>
+        <h2><input name="name" type="text" value="{{item.name}}" placeholder='Provintia'/></h2>
     </div>
     <div class="weapon">
         <table class="weapon_line1">
             <tr>
                 <td>
-                    <img class="item-img" src="{{item.img}}" data-edit="img" title="{{name}}"/>
+                    <img class="item-img" src="{{item.img}}" {{#if editable}}data-action="editImage"{{/if}} data-edit="img" />
                 </td>
                 
             </tr>
@@ -14,6 +14,10 @@
     </div>
     <div class="specialsheet">
         <hr>
-        {{editor item.system.description target="system.description" button=true owner=owner editable=true}}
+        {{#if editable}}
+        <prose-mirror name="system.description" value="{{item.system.description}}" data-document-uuid="{{item.uuid}}" toggled>{{{enriched.description}}}</prose-mirror>
+        {{else}}
+        <div class="editor-content">{{{enriched.description}}}</div>
+        {{/if}}
     </div>
-</form>
+</div>
