@@ -1,7 +1,9 @@
 name: Release
 
-# Pushing a tag like 1.4.0 builds custos.zip and publishes it together with system.json.
+# Builds custos.zip and publishes it together with system.json, using the version in system.json.
+# Start it with "Run workflow" on GitHub, or by pushing a tag like 1.4.0.
 on:
+  workflow_dispatch:
   push:
     tags: ["[0-9]+.[0-9]+.[0-9]+"]
 
@@ -13,10 +15,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Point the manifest to this repository and tag
+      - name: Read and check the version
         run: |
-          test "$(jq -r .version system.json)" = "$GITHUB_REF_NAME"
-          jq --arg repo "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --arg tag "$GITHUB_REF_NAME" '
+          VERSION="$(jq -r .version system.json)"
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "$VERSION" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $VERSION in system.json"
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+      - name: Point the manifest to this repository
+        run: |
+          jq --arg repo "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --arg tag "$VERSION" '
             .url = $repo
             | .manifest = "\($repo)/releases/latest/download/system.json"
             | .download = "\($repo)/releases/download/\($tag)/custos.zip"
@@ -26,4 +35,6 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" system.json custos.zip --repo "$GITHUB_REPOSITORY" --title "Custos $GITHUB_REF_NAME" --notes "Foundry VTT V14" --latest
+        run: |
+          gh release create "$VERSION" system.json custos.zip --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "Custos $VERSION" --notes "Foundry VTT V14" --latest
